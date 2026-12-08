@@ -1,0 +1,51 @@
+{
+  "name": "groundwork",
+  "productName": "Groundwork",
+  "version": "1.0.0",
+  "description": "Do the groundwork before you build: turn an idea into a decision sheet and a build plan.",
+  "author": "Rheo",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "prestart": "node -e \"const f=require('fs');f.copyFileSync('../web/groundwork.html','renderer/groundwork.html');f.copyFileSync('build/icon.ico','renderer/icon.ico')\"",
+    "start": "electron .",
+    "predist": "node -e \"const f=require('fs');f.copyFileSync('../web/groundwork.html','renderer/groundwork.html');f.copyFileSync('build/icon.ico','renderer/icon.ico')\"",
+    "dist": "electron-builder --win nsis zip --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.10.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.rheo.groundwork",
+    "productName": "Groundwork",
+    "files": [
+      "main.js",
+      "renderer/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "artifactName": "Groundwork-${version}-windows-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Groundwork",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Groundwork-Setup-${version}.exe",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+windows/node_modules/
+windows/dist/
+windows/renderer/groundwork.html
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.idea/
+*.iml
+windows/renderer/icon.ico
